@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài 20 - Phòng thí nghiệm hiệu ứng ảnh với CSS3 &amp; SVG Filter</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Bộ lọc SVG cho hiệu ứng Wave (gợn sóng): feTurbulence + feDisplacementMap -->
+  <svg class="svg-an" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="song" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="turbulence" baseFrequency="0.01 0.03" numOctaves="2" seed="3" result="nhieu">
+        <animate attributeName="baseFrequency"
+                 values="0.01 0.03;0.02 0.06;0.01 0.03"
+                 dur="4s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="nhieu" scale="14"
+                         xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <main class="trang">
+    <h1 class="tieu-de">Phòng thí nghiệm hiệu ứng ảnh</h1>
+
+    <section class="khung-anh" aria-label="Khung trưng bày ảnh">
+      <div class="vung-anh">
+        <img id="anh" class="hieu-ung-gray" src="images/hoahong.gif" alt="Hoa hồng" width="320" height="240">
+      </div>
+      <p class="chu-nghe-thuat">Special For You</p>
+    </section>
+
+    <nav class="thanh-nut" aria-label="Chọn hiệu ứng ảnh">
+      <button type="button" class="nut active" data-hieu-ung="gray" aria-pressed="true">Gray</button>
+      <button type="button" class="nut" data-hieu-ung="xray" aria-pressed="false">Xray</button>
+      <button type="button" class="nut" data-hieu-ung="invert" aria-pressed="false">Invert</button>
+      <button type="button" class="nut" data-hieu-ung="fliph" aria-pressed="false">Flip H</button>
+      <button type="button" class="nut" data-hieu-ung="flipv" aria-pressed="false">FlipV</button>
+      <button type="button" class="nut" data-hieu-ung="glow" aria-pressed="false">Glow</button>
+      <button type="button" class="nut" data-hieu-ung="shadow" aria-pressed="false">Shadow</button>
+      <button type="button" class="nut" data-hieu-ung="bold-shadow" aria-pressed="false">Bold Shadow</button>
+      <button type="button" class="nut" data-hieu-ung="dropshadow" aria-pressed="false">DropShadow</button>
+      <button type="button" class="nut" data-hieu-ung="blur" aria-pressed="false">Blur</button>
+      <button type="button" class="nut" data-hieu-ung="wave" aria-pressed="false">Wave</button>
+      <button type="button" class="nut" data-hieu-ung="mask" aria-pressed="false">Mask</button>
+      <button type="button" class="nut" data-hieu-ung="alpha" aria-pressed="false">Alpha</button>
+    </nav>
+  </main>
+
+  <script>
+    (function () {
+      var anh = document.getElementById('anh');
+      var nuts = document.querySelectorAll('.thanh-nut .nut');
+
+      function chon(nut) {
+        // Bỏ trạng thái chọn ở mọi nút, chỉ sáng nút vừa bấm
+        nuts.forEach(function (n) {
+          var bat = n === nut;
+          n.classList.toggle('active', bat);
+          n.setAttribute('aria-pressed', bat ? 'true' : 'false');
+        });
+        // Đổi class hiệu ứng trên ảnh
+        anh.className = 'hieu-ung-' + nut.getAttribute('data-hieu-ung');
+      }
+
+      nuts.forEach(function (nut) {
+        nut.addEventListener('click', function () { chon(nut); });
+      });
+    })();
+  </script>
+</body>
+</html>

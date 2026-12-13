@@ -1,0 +1,192 @@
+/* =========================================================
+   Bài 20 - Phòng thí nghiệm hiệu ứng ảnh với CSS3 & SVG Filter
+   ========================================================= */
+
+:root {
+  --nen-trang: #0a0e12;
+  --nen-khung: #1c2226;
+  --nen-nut: #1f272d;
+  --vien-nut: #2f3a42;
+  --chu: #e6edf3;
+  --xanh: #0d6efd;
+  --vang-1: #8a6a1c;
+  --vang-2: #f6d365;
+  --vang-3: #c9972b;
+  --thoi-gian: 0.5s;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--nen-trang);
+  color: var(--chu);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.svg-an {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.trang {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 40px) clamp(12px, 3vw, 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 3vw, 28px);
+}
+
+.tieu-de {
+  margin: 0;
+  font-size: clamp(1.1rem, 3.2vw, 1.6rem);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---------- Khung trưng bày ảnh ---------- */
+.khung-anh {
+  width: 100%;
+  max-width: 420px;
+  background: var(--nen-khung);
+  border-radius: 12px;
+  padding: clamp(12px, 3vw, 20px);
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.vung-anh {
+  /* chừa chỗ cho bóng đổ, glow, wave không bị cắt */
+  padding: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.vung-anh img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  transition:
+    filter var(--thoi-gian) ease,
+    transform var(--thoi-gian) ease,
+    opacity var(--thoi-gian) ease,
+    -webkit-mask-size var(--thoi-gian) ease,
+    mask-size var(--thoi-gian) ease;
+}
+
+/* Chữ nghệ thuật: nghiêng + vàng ánh kim chuyển sắc */
+.chu-nghe-thuat {
+  margin: 8px 0 0;
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  background: linear-gradient(100deg, var(--vang-1) 0%, var(--vang-2) 35%, var(--vang-3) 60%, #fff0b0 80%, var(--vang-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ---------- Thanh 13 nút ---------- */
+.thanh-nut {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 760px;
+}
+
+.nut {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--chu);
+  background: var(--nen-nut);
+  border: 1px solid var(--vien-nut);
+  border-radius: 6px;
+  padding: 8px 14px;
+  min-height: 40px;          /* vùng chạm đủ lớn trên điện thoại */
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+}
+
+.nut:hover { border-color: #4a5a66; }
+.nut:active { transform: scale(0.97); }
+
+.nut:focus-visible {
+  outline: 2px solid #9ec5fe;
+  outline-offset: 2px;
+}
+
+.nut.active {
+  background: var(--xanh);
+  border-color: var(--xanh);
+  color: #fff;
+}
+
+/* ---------- 13 hiệu ứng ảnh ---------- */
+.hieu-ung-gray        { filter: grayscale(1); }
+.hieu-ung-xray        { filter: grayscale(1) invert(1) contrast(1.2); }
+.hieu-ung-invert      { filter: invert(1); }
+.hieu-ung-fliph       { transform: scaleX(-1); }
+.hieu-ung-flipv       { transform: scaleY(-1); }
+.hieu-ung-glow        { filter: drop-shadow(0 0 6px #fff176) drop-shadow(0 0 16px #ffd600); }
+.hieu-ung-shadow      { filter: drop-shadow(5px 5px 3px rgba(0, 0, 0, 0.8)); }
+.hieu-ung-bold-shadow { filter: drop-shadow(4px 4px 0 #000) drop-shadow(8px 8px 0 rgba(0, 0, 0, 0.6)); }
+.hieu-ung-dropshadow  { filter: drop-shadow(10px 10px 8px #ff4d6d); }
+.hieu-ung-blur        { filter: blur(4px); }
+.hieu-ung-wave        { filter: url(#song); }
+.hieu-ung-mask {
+  -webkit-mask-image: radial-gradient(circle at center, #000 45%, transparent 72%);
+  mask-image: radial-gradient(circle at center, #000 45%, transparent 72%);
+}
+.hieu-ung-alpha       { opacity: 0.5; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .thanh-nut { gap: 6px; }
+  .nut { padding: 8px 12px; }
+}
+
+@media (max-width: 480px) {
+  .khung-anh { border-radius: 10px; }
+  /* 3 nút mỗi hàng cho gọn trên điện thoại */
+  .thanh-nut {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .nut {
+    padding: 8px 4px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 340px) {
+  .thanh-nut { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1200px) {
+  .khung-anh { max-width: 480px; }
+}
+
+/* Người dùng giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  .vung-anh img,
+  .nut { transition: none; }
+}
