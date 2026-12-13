@@ -1,0 +1,122 @@
+/* Bài 19 – Trang địa danh "Mũi Né – Huyền bí và quyến rũ" */
+
+:root {
+  --gold: #C9A227;
+  --orange: #E07B00;
+  --red: #C8102E;
+  --ink: #2b2b2b;
+  --radius: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: "Noto Serif", "Times New Roman", serif;
+  color: var(--ink);
+  background: #fff;
+  line-height: 1.7;
+}
+
+/* Bố cục 2 cột: ảnh trái (300px) – chữ phải (1fr) */
+.page {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.page__photo {
+  margin: 0;
+}
+
+.page__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Tiêu đề vàng đồng, 28px, bóng đổ kép nổi khối */
+.page__title {
+  margin: 0 0 16px;
+  font-size: 28px;
+  line-height: 1.3;
+  color: var(--gold);
+  text-shadow:
+    1px 1px 0 #8a6d12,
+    3px 3px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Khung nội dung viền nét đứt */
+.box {
+  padding: 16px 20px;
+  border: 2px dashed var(--orange);
+  border-radius: var(--radius);
+}
+
+.box p {
+  margin: 0 0 12px;
+  text-align: justify;
+}
+
+.box p:last-child {
+  margin-bottom: 0;
+}
+
+/* Từ khóa địa danh */
+.keyword {
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* ---------- Responsive ---------- */
+
+/* Máy tính bảng: thu hẹp cột ảnh */
+@media (max-width: 768px) {
+  body {
+    padding: 16px;
+  }
+
+  .page {
+    grid-template-columns: 220px 1fr;
+    gap: 16px;
+  }
+
+  .page__title {
+    font-size: 24px;
+  }
+}
+
+/* Điện thoại: xếp 1 cột, ảnh trên – chữ dưới */
+@media (max-width: 560px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .page__photo {
+    max-width: 300px;
+    margin-inline: auto;
+  }
+
+  .page__title {
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .box {
+    padding: 12px 14px;
+  }
+
+  .box p {
+    text-align: left;
+  }
+}
