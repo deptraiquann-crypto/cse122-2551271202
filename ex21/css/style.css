@@ -1,0 +1,162 @@
+/* Bài 21 - Bố cục cổng thông tin 4 vùng với CSS Grid Areas */
+
+:root {
+  --red: #C62828;
+  --red-dark: #8E0000;
+  --yellow: #FFE082;
+  --text: #212121;
+  --border: #E0E0E0;
+  --font: "Noto Serif", "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: "Noto Serif", "Times New Roman", serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: #fff;
+}
+
+/* ---------- Bản đồ vùng (desktop) ---------- */
+.portal {
+  display: grid;
+  grid-template-columns: 200px 1fr 180px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "banner banner banner"
+    "menu   main   qc";
+  min-height: 100vh;
+}
+
+/* ---------- Vùng banner ---------- */
+.banner {
+  grid-area: banner;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  background-color: var(--red);
+  background-image: url("../images/Nen_banner.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+.banner__logo {
+  display: block;
+  max-height: 64px;
+  width: auto;
+  flex-shrink: 0;
+}
+.banner__title {
+  margin: 0;
+  font-size: 1.4rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, .5);
+}
+
+/* ---------- Vùng menu ---------- */
+.menu {
+  grid-area: menu;
+  background: linear-gradient(to bottom, var(--red), var(--red-dark));
+}
+.menu ul { list-style: none; margin: 0; padding: 0; }
+.menu li { border-bottom: 1px solid rgba(255, 255, 255, .2); }
+.menu a {
+  display: block;
+  padding: 10px 16px;
+  color: #fff;
+  text-decoration: none;
+  font-size: .9rem;
+  line-height: 1.35;
+}
+.menu a:hover,
+.menu a:focus-visible {
+  background: rgba(255, 255, 255, .18);
+  outline: none;
+}
+
+/* ---------- Vùng nội dung chính ---------- */
+.main {
+  grid-area: main;
+  padding: 20px 24px;
+  min-width: 0;
+}
+.main__title {
+  margin: 0 0 12px;
+  font-size: 1.35rem;
+  color: var(--red);
+}
+.main__tasks {
+  margin: 0 0 16px;
+  padding: 8px 16px;
+  list-style: none;
+  background: var(--yellow);
+  border-radius: 4px;
+  font-size: .9rem;
+}
+.main__tasks li { display: inline; }
+.main__tasks li + li::before {
+  content: "\2022";           /* dấu chấm tròn giữa các mục */
+  margin: 0 10px;
+}
+.main__card {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.main__card p { margin: 0 0 12px; }
+.main__center { text-align: center; }
+
+/* ---------- Vùng quảng cáo ---------- */
+.qc {
+  grid-area: qc;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 12px;
+}
+.qc img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Máy tính bảng: thu hẹp cột ---------- */
+@media (max-width: 992px) {
+  .portal { grid-template-columns: 170px 1fr 140px; }
+  .banner__title { font-size: 1.2rem; }
+}
+
+/* ---------- Di động: gộp về 1 cột ---------- */
+@media (max-width: 768px) {
+  .portal {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "banner"
+      "menu"
+      "main"
+      "qc";
+    min-height: 0;
+  }
+  .banner { padding: 10px 16px; }
+  .banner__logo { max-height: 48px; }
+  .banner__title { font-size: 1.05rem; }
+
+  .menu ul { display: flex; flex-wrap: wrap; }
+  .menu li { flex: 1 1 50%; border-right: 1px solid rgba(255, 255, 255, .2); }
+
+  .main { padding: 16px; }
+  .qc { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+}
+
+@media (max-width: 480px) {
+  .menu li { flex-basis: 100%; border-right: 0; }
+  .main__tasks li { display: list-item; }
+  .main__tasks { padding-left: 32px; list-style: disc; }
+  .main__tasks li + li::before { content: none; }
+}
