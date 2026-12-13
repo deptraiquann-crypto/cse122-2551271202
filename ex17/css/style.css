@@ -1,0 +1,193 @@
+/* ===== Bài 17 - Form Validation ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fff7ed;
+  color: #1f2937;
+}
+
+.trang {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+}
+
+/* Khung biểu mẫu: rộng 560px, viền #fed7aa, bo góc 12px */
+.thedk {
+  width: 100%;
+  max-width: 560px;
+  background: #ffffff;
+  border: 1px solid #fed7aa;
+  border-radius: 12px;
+  padding: 28px 32px 32px;
+  box-shadow: 0 4px 16px rgba(194, 65, 12, 0.08);
+}
+
+.thedk h1 {
+  margin: 0 0 4px;
+  font-size: 26px;
+  color: #c2410c;
+}
+
+.mota {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.truong {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #374151;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 16px;
+  font-family: inherit;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+input:focus {
+  border-color: #c2410c;
+}
+
+/* Ô nhập trạng thái lỗi */
+input.loi {
+  border: 2px solid #dc2626;
+  background: #fef2f2;
+}
+
+/* Ô nhập trạng thái đúng */
+input.ok {
+  border: 2px solid #16a34a;
+  background: #ffffff;
+}
+
+/* Dòng thông báo dưới ô */
+.tb {
+  min-height: 20px;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.tb.loi {
+  color: #dc2626;
+}
+
+.tb.ok {
+  color: #16a34a;
+}
+
+/* Nút Đăng ký */
+button[type="submit"] {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px;
+  font-size: 16px;
+  font-family: inherit;
+  color: #ffffff;
+  background: #c2410c;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+button[type="submit"]:hover {
+  background: #9a3412;
+}
+
+button[type="submit"]:active {
+  transform: scale(0.99);
+}
+
+button[type="submit"]:focus-visible {
+  outline: 3px solid #fdba74;
+  outline-offset: 2px;
+}
+
+.thanhcong {
+  margin-top: 16px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #16a34a;
+  border-radius: 8px;
+}
+
+.thanhcong[hidden] {
+  display: none;
+}
+
+/* ===== Responsive ===== */
+/* Máy tính bảng */
+@media (max-width: 768px) {
+  .trang {
+    padding: 28px 14px;
+  }
+}
+
+/* Điện thoại */
+@media (max-width: 480px) {
+  .trang {
+    padding: 16px 10px;
+  }
+
+  .thedk {
+    padding: 20px 16px 24px;
+    border-radius: 10px;
+  }
+
+  .thedk h1 {
+    font-size: 22px;
+  }
+
+  input {
+    padding: 11px 12px;
+    font-size: 16px; /* >=16px để iOS không tự phóng to khi focus */
+  }
+
+  .tb {
+    font-size: 12.5px;
+  }
+}
+
+/* Màn hình rất nhỏ */
+@media (max-width: 320px) {
+  .thedk {
+    padding: 16px 12px 20px;
+  }
+
+  .thedk h1 {
+    font-size: 20px;
+  }
+}
+
+/* Giảm chuyển động nếu người dùng yêu cầu */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
