@@ -1,0 +1,104 @@
+/* Bài 18 – Bài viết "Bông điên điển" & Danh sách ẩm thực 2 cột */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  background: #fffaf0;
+  color: #222;
+  font-family: "Noto Serif", "Times New Roman", serif;
+  line-height: 1.7;
+}
+
+.trang {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Tiêu đề 2 dòng */
+h1 {
+  margin: 0 0 12px;
+  color: #E65100;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+h1 span {
+  display: block;
+  font-size: 0.6em;
+  font-weight: 400;
+}
+
+/* Khung bài báo 2 cột 2fr : 1fr */
+.cot-bai {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.cot-bai p { margin: 0 0 14px; }
+
+/* Drop cap: chỉ đoạn văn đầu tiên */
+.cot-bai p:first-of-type::first-letter {
+  float: left;
+  margin: 4px 8px 0 0;
+  color: #E65100;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+.cot-phai img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Hộp phụ chia danh sách 2 cột */
+.huong-vi {
+  margin-top: 24px;
+  padding: 14px 20px;
+  background: #f4fbf4;
+  border: 2px solid #2E7D32;
+  border-radius: 8px;
+}
+.huong-vi h2 {
+  margin: 0 0 8px;
+  color: #2E7D32;
+  font-size: 1.05rem;
+  font-style: italic;
+}
+.huong-vi ul {
+  margin: 0;
+  padding-left: 20px;
+  columns: 2;
+  column-gap: 32px;
+}
+.huong-vi li {
+  break-inside: avoid;
+  margin-bottom: 4px;
+}
+
+/* ===== Responsive ===== */
+
+/* Máy tính bảng: ảnh thu hẹp, giữ 2 cột */
+@media (max-width: 900px) {
+  body { padding: 20px 14px; }
+}
+
+/* Điện thoại ngang / tablet nhỏ: bài viết xếp 1 cột, ảnh xuống dưới */
+@media (max-width: 700px) {
+  .cot-bai { grid-template-columns: 1fr; gap: 16px; }
+  .cot-phai img { max-height: 320px; object-fit: cover; }
+  h1 { font-size: 26px; }
+}
+
+/* Điện thoại dọc: danh sách còn 1 cột */
+@media (max-width: 480px) {
+  body { padding: 16px 12px; }
+  h1 { font-size: 24px; }
+  .huong-vi { padding: 12px 14px; }
+  .huong-vi ul { columns: 1; }
+}
