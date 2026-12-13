@@ -1,0 +1,162 @@
+/* ===== Bảng màu — chế độ Sáng (mặc định) ===== */
+:root {
+  --nen: #ffffff;
+  --chu: #0f172a;
+  --the: #f1f5f9;
+  --vien: #e2e8f0;
+  --nhan: #2563eb;
+}
+
+/* ===== Bảng màu — chế độ Tối (ghi đè) ===== */
+body.toi {
+  --nen: #0f172a;
+  --chu: #e2e8f0;
+  --the: #1e293b;
+  --vien: #334155;
+  --nhan: #60a5fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Noto Serif", "Times New Roman", serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  background: var(--nen);
+  color: var(--chu);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* ===== Thanh đầu trang ===== */
+.thanh-dau {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+
+.tieu-de {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* ===== Nút gạt hình viên thuốc 64 x 32 ===== */
+.cong-gat {
+  position: relative;
+  flex-shrink: 0;
+  width: 64px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--vien);
+  border-radius: 999px;
+  background: var(--vien);
+  cursor: pointer;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+body.toi .cong-gat {
+  background: var(--nhan);
+  border-color: var(--nhan);
+}
+
+.cham-tron {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.4s ease;
+}
+
+body.toi .cham-tron {
+  transform: translateX(32px);
+}
+
+.cong-gat:focus-visible {
+  outline: 3px solid var(--nhan);
+  outline-offset: 3px;
+}
+
+/* ===== Nội dung ===== */
+.noi-dung {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 8px 24px 40px;
+}
+
+.the {
+  margin-bottom: 16px;
+  padding: 18px 22px;
+  background: var(--the);
+  border: 1px solid var(--vien);
+  border-radius: 12px;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.the h2 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--nhan);
+  transition: color 0.4s ease;
+}
+
+.the p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+code {
+  padding: 1px 5px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.88em;
+  background: var(--nen);
+  border: 1px solid var(--vien);
+  border-radius: 4px;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.trang-thai {
+  margin: 20px 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .thanh-dau { padding: 16px 20px; }
+  .noi-dung { padding: 4px 20px 32px; }
+  .tieu-de { font-size: 1.3rem; }
+}
+
+@media (max-width: 480px) {
+  body { font-size: 0.95rem; }
+  .thanh-dau { padding: 14px 16px; gap: 12px; }
+  .noi-dung { padding: 4px 16px 28px; }
+  .tieu-de { font-size: 1.15rem; }
+  .the { padding: 14px 16px; border-radius: 10px; }
+  .the h2 { font-size: 1rem; }
+  .the p { font-size: 0.9rem; }
+}
+
+@media (min-width: 1200px) {
+  .thanh-dau,
+  .noi-dung { max-width: 1040px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
