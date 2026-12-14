@@ -1,0 +1,117 @@
+/* Bài 25 - Trang du lịch với Navbar & Grid */
+
+body {
+  font-family: "Noto Serif", "Times New Roman", serif;
+  line-height: 1.65;
+}
+
+/* Mọi thành phần nhập/nút kế thừa font của trang */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Yêu cầu đề: 3 ảnh luôn cao bằng nhau */
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+/* ---------- Responsive ---------- */
+
+/* Điện thoại nhỏ: thẻ xếp chồng, ảnh thấp hơn một chút, đệm gọn lại */
+@media (max-width: 575.98px) {
+  .card-img-top {
+    height: 150px;
+  }
+  main.container {
+    padding-block: 1rem;
+  }
+  h1 {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Máy tính bảng và lớn hơn: ảnh cao hơn để cân đối với cột rộng */
+@media (min-width: 992px) {
+  .card-img-top {
+    height: 180px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .card-img-top {
+    height: 200px;
+  }
+}
+
+/* Dòng chữ không quá dài trong thẻ */
+.card-text {
+  max-width: 60ch;
+}
+
+/* Tôn trọng người dùng giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- Nền trắng, chữ đen (navbar và footer giữ nguyên) ---------- */
+
+/* html và body đều đen: phía dưới footer không bao giờ lộ màu khác
+   (kể cả khi cuộn quá đáy hay khi Live Server chèn thêm phần tử). */
+html,
+body.bg-1 {
+  background-color: #000000;
+}
+
+body.bg-1 {
+  color: #000000;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Nền trắng xanh nhẹ chỉ nằm ở vùng nội dung, kéo dài hết bề ngang
+   và giãn xuống tận mép trên của footer. */
+body.bg-1 > main {
+  flex: 1 0 auto;
+  width: 100%;
+  background-color: #eef5ff;
+  box-shadow: 0 0 0 100vmax #eef5ff;
+  clip-path: inset(0 -100vmax);
+}
+
+/* Footer đen sát đáy; khoảng cách phía trên do main (py-7) đảm nhiệm */
+body.bg-1 > footer {
+  flex-shrink: 0;
+  margin-block-start: 0;
+}
+
+main section.bg-white,
+main .card {
+  background-color: #ffffff !important;
+  color: #000000;
+  border: 1px solid #dcdfe4;
+}
+
+main h1,
+main .card-title,
+main .card-text,
+main p {
+  color: #000000 !important;
+}
+
+/* Nền trắng trên trắng: bóng rõ hơn để vẫn tách được khối */
+main section.bg-white,
+main .card {
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Nút "Xem thêm" giữ màu xanh mặc định của Bootstrap (theme-primary) */
