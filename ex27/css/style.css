@@ -1,0 +1,110 @@
+/* Bài 27 - Danh lam thắng cảnh */
+:root {
+  --font-main: "Noto Serif", "Times New Roman", serif;
+}
+
+html,
+body {
+  font-family: "Noto Serif", "Times New Roman", serif;
+}
+
+h1, h2, h3, h4, h5, h6,
+.btn-solid,
+.accordion-header,
+.dialog {
+  font-family: inherit;
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+h2 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.card-img-top {
+  height: 175px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.card-title {
+  font-size: 1.1rem;
+}
+
+.accordion-icon {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.accordion-item[open] .accordion-icon {
+  transform: rotate(180deg);
+}
+
+.dialog {
+  width: min(92vw, 32rem);
+}
+
+/* Điện thoại nhỏ */
+@media (max-width: 575.98px) {
+  .container {
+    padding-inline: 1rem;
+  }
+  .card-img-top {
+    height: 150px;
+  }
+}
+
+/* Máy tính bảng trở lên */
+@media (min-width: 576px) {
+  .card-img-top {
+    height: 175px;
+  }
+}
+
+/* Màn hình lớn */
+@media (min-width: 1024px) {
+  .card-body {
+    padding: 1.25rem;
+  }
+}
+
+/* Màu nền: trang xanh nhạt, các box màu trắng */
+body,
+body.bg-1 {
+  background-color: #e3f2fd !important;
+}
+
+.card,
+.card-body,
+.accordion,
+.accordion-item,
+.accordion-header,
+.accordion-body,
+.dialog,
+.dialog-header,
+.dialog-body,
+.dialog-footer {
+  background-color: #ffffff !important;
+}
+
+/* Toàn bộ chữ màu đen */
+body,
+h1, h2, h3, h4, h5, h6,
+p, span, a, summary, label,
+.fg-3,
+.fg-danger,
+.card-title,
+.card-text,
+.accordion-header,
+.accordion-body,
+.accordion-icon,
+.dialog-title,
+.dialog-body,
+.btn-solid,
+.btn-close {
+  color: #000000 !important;
+}
