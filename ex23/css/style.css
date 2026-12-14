@@ -1,0 +1,131 @@
+/* ===== Bài 23 — Thư viện ảnh với hiệu ứng Hover Zoom ===== */
+
+:root {
+  --nen-trang: #f5f7fb;
+  --chu-chinh: #0f172a;
+  --chu-phu: #64748b;
+  --bo-goc: 12px;
+  --khoang-cach: 16px;
+  --toc-do: 0.4s;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--nen-trang);
+  color: var(--chu-chinh);
+  font-family: "Noto Serif", "Times New Roman", serif;
+  line-height: 1.5;
+}
+
+.trang {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+/* ----- Tiêu đề ----- */
+.dau-trang {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.dau-trang h1 {
+  margin: 0 0 6px;
+  font-size: 1.75rem;
+}
+
+.dau-trang p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--chu-phu);
+}
+
+/* ----- Lưới 3 cột ----- */
+.luoi-anh {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--khoang-cach);
+}
+
+/* ----- Ô ảnh: bo góc, đổ bóng, cắt tràn ----- */
+.o-anh {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--bo-goc);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+}
+
+.o-anh img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform var(--toc-do) ease;
+}
+
+/* ----- Hiệu ứng phóng to khi rê chuột / focus ----- */
+.o-anh:hover img {
+  transform: scale(1.12);
+}
+
+/* ----- Lớp phủ tên địa danh ở đáy ảnh ----- */
+.lop-phu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 12px 10px;
+  color: #fff;
+  font-size: 0.85rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+/* ===== Responsive ===== */
+
+/* Máy tính bảng: 2 cột */
+@media (max-width: 800px) {
+  .luoi-anh {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dau-trang h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Điện thoại: 1 cột, ảnh cao hơn một chút */
+@media (max-width: 520px) {
+  .trang {
+    padding: 24px 14px 36px;
+  }
+
+  .luoi-anh {
+    grid-template-columns: 1fr;
+  }
+
+  .o-anh img {
+    height: 220px;
+  }
+}
+
+/* Thiết bị cảm ứng không có hover: bỏ phóng to để tránh bị "dính" */
+@media (hover: none) {
+  .o-anh:hover img {
+    transform: none;
+  }
+}
+
+/* Tôn trọng người dùng giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  .o-anh img {
+    transition: none;
+  }
+}
