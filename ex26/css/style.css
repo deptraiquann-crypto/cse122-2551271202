@@ -1,0 +1,140 @@
+/* ==========================================================
+   Bài 26 – Form đăng ký CLB Lập trình Web (Bootstrap 6)
+   ========================================================== */
+
+/* Phông chữ chung: áp dụng cho cả thành phần form (mặc định
+   trình duyệt không kế thừa font cho input/select/button) */
+body,
+input,
+select,
+textarea,
+button {
+  font-family: "Noto Serif", "Times New Roman", serif;
+}
+
+body {
+  line-height: 1.6; /* chữ serif cần giãn dòng rộng hơn một chút */
+}
+
+/* Màu sắc: nền trang xanh nhẹ, chữ đen, hộp (card) nền trắng */
+:root {
+  --page-bg: #e3f0fb;   /* xanh nhẹ */
+  --card-bg: #ffffff;   /* trắng */
+  --text-color: #000000; /* đen */
+}
+
+body.bg-1 {
+  background-color: var(--page-bg);
+  color: var(--text-color);
+}
+
+.club-card {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+}
+
+.club-card .card-body {
+  background-color: var(--card-bg);
+}
+
+.club-card .form-label,
+.club-card label,
+.club-card .form-control,
+.club-card .form-field {
+  color: var(--text-color);
+}
+
+.club-card .form-control {
+  background-color: var(--card-bg);
+}
+
+.club-card .form-control::placeholder {
+  color: #6b7280; /* placeholder xám để phân biệt với chữ đã nhập */
+}
+
+/* Thẻ biểu mẫu căn giữa, rộng tối đa 720px */
+.club-card {
+  max-width: 720px;
+}
+
+.club-card .card-header {
+  letter-spacing: 0.01em;
+}
+
+.form-actions .btn-solid {
+  min-width: 7rem;
+}
+
+/* ===== NÚT "NHẬP LẠI" – TỰ CHỈNH MÀU Ở ĐÂY ===== */
+.club-card .form-actions button[type="reset"] {
+  color: #000000;                    /* màu chữ */
+  background-color: #e5e7eb !important; /* màu nền: ĐỔI MÃ MÀU NÀY */
+  border-color: #e5e7eb !important;     /* màu viền: đổi cùng màu nền (hoặc bỏ dòng này) */
+}
+
+/* Màu nền khi rê chuột vào nút */
+.club-card .form-actions button[type="reset"]:hover {
+  background-color: #d1d5db !important; /* ĐỔI MÃ MÀU HOVER NÀY */
+  border-color: #d1d5db !important;
+}
+/* ===== HẾT PHẦN NÚT "NHẬP LẠI" ===== */
+
+/* Thông báo kết quả: cho phép xuống dòng với chuỗi dài */
+#ketQua {
+  overflow-wrap: anywhere;
+}
+
+/* Phản hồi khi dùng bàn phím */
+.club-card :is(input, select, textarea, button):focus-visible {
+  outline-offset: 2px;
+}
+
+/* ---------- Responsive ---------- */
+
+/* Máy tính bảng nhỏ trở xuống (< 768px): cột tự xếp chồng
+   nhờ md:col-6, chỉ chỉnh khoảng đệm và nút bấm */
+@media (max-width: 767.98px) {
+  .club-card .card-body {
+    padding: 1.25rem;
+  }
+
+  .form-actions {
+    display: flex;
+    flex-direction: column-reverse; /* "Đăng ký ngay" lên trên */
+    gap: 0.75rem;
+  }
+
+  .form-actions .btn-solid {
+    width: 100%;
+    margin: 0 !important;
+  }
+}
+
+/* Điện thoại nhỏ (< 480px) */
+@media (max-width: 479.98px) {
+  body {
+    font-size: 0.95rem;
+  }
+
+  .container {
+    padding-inline: 0.75rem;
+  }
+
+  .club-card .card-header {
+    font-size: 1.05rem;
+  }
+
+  /* Radio xếp dọc cho dễ bấm */
+  .club-card .d-flex.flex-wrap {
+    flex-direction: column;
+    gap: 0.75rem !important;
+  }
+}
+
+/* Người dùng giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
