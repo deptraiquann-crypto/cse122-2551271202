@@ -105,7 +105,7 @@ Dự án không cần cài thêm thư viện nào.
 
 ## Author / Contact
 
-- **Tác giả:** Họ và tên của bạn
+- **Tác giả:** Nguyễn Đức Quân
 - **Email:** deptraiquann@gmail.com
 - **GitHub:** [deptraiquann-crypto](https://github.com/deptraiquann-crypto)
 
