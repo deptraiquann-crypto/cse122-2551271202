@@ -1,0 +1,101 @@
+/* Bài 28 - Carousel & Tabs (Bootstrap 6) */
+
+body {
+  font-family: "Noto Serif", "Times New Roman", serif;
+  line-height: 1.7;
+}
+
+/* Nút, tab và tiêu đề kế thừa font của trang */
+button,
+.nav-link,
+h1, h2, h3, h4, h5, h6 {
+  font-family: inherit;
+}
+
+/* Nội dung giới hạn 900px */
+.container {
+  max-width: 900px;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+/* Ảnh carousel cao 360px, cắt vừa khung */
+#trinh .carousel-item img {
+  height: 360px;
+  object-fit: cover;
+}
+
+/* Hộp chú thích */
+#trinh .carousel-item h5 {
+  font-size: 1.125rem;
+  margin-bottom: 0.25rem;
+}
+
+#trinh .carousel-item p {
+  font-size: 0.95rem;
+}
+
+/* Tab: cho phép xuống dòng, không tràn ngang */
+.nav-pills {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tab-content {
+  font-size: 1rem;
+}
+
+/* Máy tính bảng */
+@media (max-width: 767.98px) {
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  #trinh .carousel-item img {
+    height: 280px;
+  }
+}
+
+/* Điện thoại */
+@media (max-width: 575.98px) {
+  .container {
+    padding-inline: 0.75rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  #trinh .carousel-item img {
+    height: 220px;
+  }
+
+  #trinh .carousel-item > div {
+    max-width: 85%;
+    margin-bottom: 3rem !important;
+    padding: 0.5rem 1rem !important;
+  }
+
+  #trinh .carousel-item h5 {
+    font-size: 1rem;
+  }
+
+  #trinh .carousel-item p {
+    font-size: 0.85rem;
+  }
+
+  .tab-content {
+    font-size: 0.95rem;
+    padding: 1rem !important;
+  }
+}
+
+/* Tôn trọng người dùng tắt hiệu ứng chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
