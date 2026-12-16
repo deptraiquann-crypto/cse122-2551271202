@@ -3,6 +3,7 @@
 body {
   font-family: "Noto Serif", "Times New Roman", serif;
   line-height: 1.7;
+  background-color:rgb(199, 213, 219);
 }
 
 /* Nút, tab và tiêu đề kế thừa font của trang */
@@ -43,7 +44,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .tab-content {
+  background-color:aliceblue;
   font-size: 1rem;
+  color:black;
 }
 
 /* Máy tính bảng */
