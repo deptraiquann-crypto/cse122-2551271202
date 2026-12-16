@@ -1,0 +1,131 @@
+/* Bài 30 - Admin Dashboard (Bootstrap 6) */
+
+/* Font chữ toàn trang */
+body {
+  font-family: "Noto Serif", "Times New Roman", serif;
+  background-color: #eaf4fb; /* nền trắng xanh nhạt */
+  color: #1f2d3d;
+}
+
+button,
+.nav-link,
+.badge {
+  font-family: inherit;
+}
+
+/* Khung 2 cột: sidebar + nội dung */
+.container-fluid > .row {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+/* Sidebar cố định 230px */
+.sidebar {
+  width: 230px;
+  flex: 0 0 230px;
+}
+
+/* Vùng nội dung chính co giãn */
+main.col {
+  flex: 1 1 0;
+  min-width: 0;
+  background-color: #eaf4fb;
+}
+
+/* Box chính nền trắng */
+.card,
+.card-header,
+.list-group-item {
+  background-color: #ffffff;
+}
+
+.card {
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(31, 78, 121, 0.08);
+}
+
+/* Sidebar: nền đen, chữ trắng */
+.sidebar {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.sidebar h5 {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.75);
+  border-radius: 8px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* Hiệu ứng chọn / rê chuột: màu xanh */
+.sidebar .nav-link:hover,
+.sidebar .nav-link:focus-visible,
+.sidebar .nav-link.active {
+  background-color: #0d6efd;
+  color: #ffffff;
+}
+
+/* Phần tiến độ theo chương: chữ màu đen */
+.card-header,
+.list-group-item {
+  color: #000000;
+}
+
+/* Thanh tiến độ cao 6px */
+.progress {
+  --bs-progress-height: 6px;
+  margin-top: 0.75rem;
+  background-color: #e3edf5;
+}
+
+/* Tablet trở xuống: giảm khoảng đệm vùng nội dung */
+@media (max-width: 991.98px) {
+  main.col {
+    padding: 1.5rem !important;
+  }
+}
+
+/* Điện thoại: sidebar xếp lên trên, menu nằm ngang */
+@media (max-width: 767.98px) {
+  .container-fluid > .row {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  .sidebar .nav {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    margin-top: 1rem !important;
+  }
+
+  .sidebar .nav-link {
+    width: auto !important;
+    padding-inline: 0.75rem;
+  }
+
+  main.col {
+    padding: 1rem !important;
+  }
+
+  main.col > .d-flex {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  main.col h3 {
+    font-size: 1.25rem;
+  }
+
+  .list-group-item {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
