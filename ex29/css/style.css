@@ -1,0 +1,141 @@
+/* Bài 29 - Bảng kết quả học tập & Phân trang (Bootstrap 6) */
+
+:root {
+  --page-bg-from: #f4f9ff;
+  --page-bg-to: #dcebfa;
+  --box-bg: #ffffff;
+  --font-main: "Noto Serif", "Times New Roman", serif;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+/* Nền trang: trắng xanh nhạt (ghi đè bg-1) */
+body,
+body.bg-1 {
+  font-family: "Noto Serif", "Times New Roman", serif;
+  background: linear-gradient(160deg, var(--page-bg-from) 0%, var(--page-bg-to) 100%) fixed;
+}
+
+.page {
+  min-height: 100vh;
+}
+
+/* Box chính: nền trắng */
+.main-card,
+.main-card .card-body {
+  background-color: var(--box-bg);
+}
+
+.main-card {
+  border: 1px solid #d6e6f7;
+  border-radius: 0.75rem;
+}
+
+h4,
+.table,
+.badge,
+.pagination,
+.page-link {
+  font-family: "Noto Serif", "Times New Roman", serif;
+}
+
+.table > :not(caption) > * > * {
+  white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 767.98px) {
+  .main-card .card-body {
+    padding: 1.25rem;
+  }
+
+  .page-header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .page-header h4 {
+    font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .page {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .main-card .card-body {
+    padding: 1rem;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+}
+
+/* ===== Bảng: đầu bảng đen, thân bảng xen kẽ trắng / trắng xám nhạt ===== */
+.main-card .table thead th {
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.main-card .table tbody tr > th,
+.main-card .table tbody tr > td {
+  background-color: #ffffff;
+  color: #212529;
+  box-shadow: none;
+}
+
+.main-card .table tbody tr:nth-child(even) > th,
+.main-card .table tbody tr:nth-child(even) > td {
+  background-color: #f1f3f5;
+}
+
+.main-card .table tbody tr:hover > th,
+.main-card .table tbody tr:hover > td {
+  background-color: #e6eaee;
+}
+
+/* ===== Phân trang: nền trắng xanh nhạt ===== */
+.main-card nav[aria-label] {
+  background-color: #eaf4ff;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+}
+
+.main-card .pagination .page-item:not(.active) .page-link {
+  background-color: #eaf4ff;
+  border-color: #cfe3f8;
+}
+
+.main-card .pagination .page-item.disabled .page-link {
+  background-color: #f2f8ff;
+}
+
+/* ===== Sửa lỗi mất nền: nền trang xanh nhạt, box chính trắng ===== */
+html {
+  background-color: #dcebfa;
+}
+
+html body,
+html body.bg-1 {
+  background: #e3f0fc !important;
+  background-image: linear-gradient(160deg, #f4f9ff 0%, #d6e8fa 100%) !important;
+  background-attachment: fixed !important;
+}
+
+html body .page {
+  background: transparent !important;
+}
+
+html body .main-card,
+html body .main-card .card-body {
+  background: #ffffff !important;
+  --bs-card-bg: #ffffff;
+}
